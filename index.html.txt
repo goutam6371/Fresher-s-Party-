@@ -1,0 +1,833 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Freshers Party 2026 | Physics Students</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+html{scroll-behavior:smooth}
+body{
+ background:#080612;
+ color:white;
+ font-family:'Segoe UI',sans-serif;
+ overflow-x:hidden;
+}
+:root{
+ --gold:#ffd36a;
+ --purple:#a855f7;
+}
+
+/* BACKGROUND */
+#stars{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+ radial-gradient(circle at 20% 20%,#48216c,transparent 30%),
+ radial-gradient(circle at 80% 70%,#29145d,transparent 35%),
+ #080612;
+}
+
+/* LOADER */
+#loader{
+ position:fixed;
+ inset:0;
+ z-index:20000;
+ background:#080612;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ animation:loaderHide 2.5s forwards;
+ pointer-events:none;
+}
+#loader h1{
+ color:var(--gold);
+ animation:pulse 1s infinite alternate;
+}
+@keyframes loaderHide{
+ 0%,75%{opacity:1;visibility:visible}
+ 100%{opacity:0;visibility:hidden}
+}
+@keyframes pulse{
+ to{transform:scale(1.08);text-shadow:0 0 25px gold}
+}
+
+/* USERNAME SCREEN */
+#welcomeScreen{
+ position:fixed;
+ inset:0;
+ z-index:10000;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ text-align:center;
+ background:radial-gradient(circle at top,#54217e,#080612 70%);
+}
+.welcome-box{
+ width:100%;
+ max-width:480px;
+ padding:40px 25px;
+ border:1px solid var(--gold);
+ border-radius:25px;
+ background:#160d25ee;
+ box-shadow:0 0 40px #a855f766;
+ animation:zoom 1.5s ease;
+}
+.welcome-icon{
+ font-size:65px;
+ animation:float 2s infinite;
+}
+.welcome-box h1{
+ color:var(--gold);
+ margin:15px 0;
+}
+.welcome-box h2{
+ color:#d8b4fe;
+ font-size:23px;
+}
+.welcome-box p{
+ color:#ddd;
+ margin:20px 0;
+}
+#welcomeScreen input{
+ width:100%;
+ padding:16px;
+ border:2px solid var(--purple);
+ border-radius:30px;
+ outline:none;
+ background:#080612;
+ color:white;
+ font-size:17px;
+ text-align:center;
+ margin:15px 0;
+}
+#welcomeScreen input:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 20px #ffd36a66;
+}
+#errorMessage{
+ color:#ff8585;
+ min-height:20px;
+}
+
+/* GREETING SCREEN */
+#userGreeting{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:9998;
+ background:#080612;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:20px;
+}
+#userGreeting h2{
+ color:var(--gold);
+ letter-spacing:7px;
+ font-size:25px;
+}
+#typingName{
+ color:white;
+ font-size:clamp(35px,8vw,65px);
+ margin:25px 0;
+ text-shadow:0 0 25px var(--purple);
+ overflow-wrap:anywhere;
+}
+#userGreeting p{color:#d8b4fe;font-size:18px}
+
+/* BUTTONS */
+.btn{
+ display:inline-block;
+ padding:15px 30px;
+ margin:10px;
+ border-radius:40px;
+ background:linear-gradient(90deg,#f5c15c,#a855f7);
+ color:#160b23;
+ font-weight:bold;
+ text-decoration:none;
+ transition:.4s;
+ border:none;
+ cursor:pointer;
+ font-size:14px;
+}
+.btn:hover{
+ transform:translateY(-7px) scale(1.06);
+ box-shadow:0 0 30px #a855f7;
+}
+@keyframes zoom{
+ from{opacity:0;transform:scale(.6)}
+ to{opacity:1;transform:scale(1)}
+}
+
+/* NAVIGATION */
+nav{
+ position:sticky;
+ top:0;
+ width:100%;
+ padding:17px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#080612ed;
+ backdrop-filter:blur(15px);
+ z-index:1000;
+ border-bottom:1px solid #ffffff18;
+}
+.logo{
+ font-size:20px;
+ font-weight:bold;
+ color:var(--gold);
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:17px;
+ font-size:14px;
+}
+nav a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:100px 20px 70px;
+ position:relative;
+}
+.hero-content{
+ max-width:900px;
+ animation:appear 2s ease;
+}
+.tag{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:13px;
+}
+.hero h1{
+ font-size:clamp(40px,8vw,85px);
+ margin:25px 0;
+ line-height:1.1;
+ background:linear-gradient(90deg,#fff,#ffd36a,#c084fc);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:glow 3s infinite alternate;
+}
+.hero h2{
+ font-size:clamp(20px,4vw,34px);
+ color:#d8b4fe;
+ letter-spacing:3px;
+}
+.hero p{
+ color:#d5cce8;
+ margin:22px auto;
+ line-height:1.8;
+ max-width:650px;
+}
+@keyframes glow{
+ from{filter:drop-shadow(0 0 5px #ffd36a)}
+ to{filter:drop-shadow(0 0 25px #a855f7)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(60px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.floating{
+ position:absolute;
+ font-size:30px;
+ animation:float 5s infinite ease-in-out;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-10deg)}
+ 50%{transform:translateY(-35px) rotate(15deg)}
+}
+
+/* SECTIONS */
+section{
+ padding:90px 8%;
+ text-align:center;
+}
+.section-title{
+ color:var(--gold);
+ font-size:clamp(28px,5vw,42px);
+ margin-bottom:20px;
+}
+.subtitle{
+ color:#c7b9db;
+ margin-bottom:45px;
+ line-height:1.8;
+}
+.glass{
+ background:linear-gradient(135deg,#ffffff12,#ffffff05);
+ border:1px solid #ffffff20;
+ border-radius:22px;
+ padding:30px;
+ backdrop-filter:blur(15px);
+ box-shadow:0 15px 40px #0005;
+}
+
+/* DETAILS */
+.details{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:20px;
+}
+.detail-card{transition:.4s}
+.detail-card:hover{
+ transform:translateY(-12px);
+ border-color:var(--gold);
+}
+.detail-card .emoji{
+ font-size:40px;
+ margin-bottom:15px;
+}
+.detail-card h3{
+ color:var(--gold);
+ margin-bottom:12px;
+}
+
+/* COUNTDOWN */
+.countdown{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.time-box{
+ min-width:90px;
+ padding:20px 15px;
+ border:1px solid var(--purple);
+ border-radius:15px;
+ background:#a855f71c;
+}
+.time-box span{
+ display:block;
+ font-size:35px;
+ font-weight:bold;
+ color:var(--gold);
+}
+.time-box small{color:#ddd}
+
+/* TIMELINE */
+.timeline{
+ max-width:650px;
+ margin:auto;
+ text-align:left;
+}
+.event{
+ padding:22px;
+ margin:18px 0;
+ border-left:3px solid var(--gold);
+ border-radius:10px;
+ background:#ffffff0b;
+ transition:.3s;
+}
+.event:hover{
+ background:#a855f722;
+ transform:translateX(10px);
+}
+.event h3{color:var(--gold);margin-bottom:8px}
+
+/* GIFTS */
+.gift-area{
+ display:flex;
+ justify-content:center;
+ gap:35px;
+ flex-wrap:wrap;
+}
+.gift{
+ font-size:75px;
+ cursor:pointer;
+ animation:gift 2s infinite;
+ transition:.5s;
+}
+.gift:hover{transform:scale(1.3) rotate(15deg)}
+@keyframes gift{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-15px)}
+}
+#giftMessage{
+ color:var(--gold);
+ margin-top:30px;
+ font-size:22px;
+ min-height:30px;
+}
+
+/* QUOTE */
+.quote{
+ font-size:clamp(22px,4vw,35px);
+ color:#e9d5ff;
+ line-height:1.7;
+ font-style:italic;
+}
+
+/* FOOTER */
+footer{
+ padding:45px 15px;
+ text-align:center;
+ background:#120b20;
+ color:#c4b5d5;
+ line-height:1.8;
+}
+footer strong{color:var(--gold)}
+
+/* TOP BUTTON */
+#top{
+ position:fixed;
+ bottom:25px;
+ right:20px;
+ display:none;
+ padding:13px 17px;
+ border-radius:50%;
+ border:none;
+ background:var(--gold);
+ cursor:pointer;
+ font-size:20px;
+ z-index:99;
+}
+
+/* CONFETTI */
+.confetti{
+ position:fixed;
+ top:-20px;
+ z-index:2000;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+ nav{padding:14px 4%;flex-wrap:wrap;gap:12px}
+ nav a{margin-left:7px;font-size:11px}
+ .logo{font-size:15px}
+ section{padding:70px 5%}
+ .welcome-box{padding:30px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- LOADER -->
+<div id="loader">
+ <h1>WELCOME FRESHERS ✨</h1>
+ <p>Something magical is coming...</p>
+</div>
+
+<!-- USERNAME ENTRY -->
+<div id="welcomeScreen">
+ <div class="welcome-box">
+  <div class="welcome-icon">⚛️</div>
+  <h1>WELCOME TO</h1>
+  <h2>FRESHERS PARTY 2026</h2>
+  <p>Enter your name to join the celebration!</p>
+
+  <input
+   type="text"
+   id="username"
+   placeholder="✨ Enter Your Name"
+   maxlength="25"
+   autocomplete="name"
+  >
+
+  <button onclick="enterParty()" class="btn">
+   ENTER PARTY 🎉
+  </button>
+
+  <p id="errorMessage"></p>
+ </div>
+</div>
+
+<!-- TYPING GREETING -->
+<div id="userGreeting">
+ <h2>WELCOME</h2>
+ <h1 id="typingName"></h1>
+ <p>❤️ You are part of our Physics Family!</p>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+ <div class="logo">⚛ PHYSICS 2026</div>
+ <div>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#events">Events</a>
+  <a href="#gifts">Gifts</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+
+ <div class="floating" style="top:20%;left:8%">✨</div>
+ <div class="floating" style="top:25%;right:9%">🎈</div>
+ <div class="floating" style="bottom:20%;left:12%">🎁</div>
+ <div class="floating" style="bottom:20%;right:12%">⚛️</div>
+
+ <div class="hero-content">
+  <div class="tag">✨ THE GRAND CELEBRATION ✨</div>
+
+  <h1>FRESHER'S<br>PARTY 2026</h1>
+
+  <h2>PHYSICS STUDENTS</h2>
+
+  <p>
+   Kshetramohan Science Degree College proudly welcomes
+   all the new faces to a world of friendship, memories,
+   music, happiness and unforgettable moments.
+  </p>
+
+  <p style="color:#ffd36a;font-size:19px">
+   22 DECEMBER 2026 | 15 NO. HALL
+  </p>
+
+  <a href="#about" class="btn">EXPLORE THE PARTY ✨</a>
+  <button class="btn" onclick="celebrate()">🎉 CELEBRATE NOW</button>
+ </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+ <h2 class="section-title">WELCOME TO OUR WORLD</h2>
+ <p class="subtitle">
+  A new beginning, new friendships and a lifetime of memories.
+  Let's make this day unforgettable!
+ </p>
+
+ <div class="details">
+  <div class="glass detail-card">
+   <div class="emoji">🎓</div>
+   <h3>COLLEGE</h3>
+   <p>Kshetramohan Science Degree College</p>
+  </div>
+
+  <div class="glass detail-card">
+   <div class="emoji">⚛️</div>
+   <h3>DEPARTMENT</h3>
+   <p>Physics Students</p>
+  </div>
+
+  <div class="glass detail-card">
+   <div class="emoji">📅</div>
+   <h3>DATE</h3>
+   <p>22 December 2026</p>
+  </div>
+
+  <div class="glass detail-card">
+   <div class="emoji">📍</div>
+   <h3>VENUE</h3>
+   <p>15 No. Hall, Inside the College</p>
+  </div>
+ </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+ <h2 class="section-title">THE BIG DAY IS COMING!</h2>
+ <p class="subtitle">Countdown to the most unforgettable celebration.</p>
+
+ <div class="countdown">
+  <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+  <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+  <div class="time-box"><span id="minutes">00</span><small>MINUTES</small></div>
+  <div class="time-box"><span id="seconds">00</span><small>SECONDS</small></div>
+ </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+ <h2 class="section-title">PARTY HIGHLIGHTS</h2>
+ <p class="subtitle">A day full of excitement, laughter and entertainment!</p>
+
+ <div class="timeline">
+
+  <div class="event">
+   <h3>🎤 Welcome Ceremony</h3>
+   <p>A warm welcome to all our new Physics students.</p>
+  </div>
+
+  <div class="event">
+   <h3>💃 Dance & Music</h3>
+   <p>Enjoy amazing performances and energetic music.</p>
+  </div>
+
+  <div class="event">
+   <h3>🎭 Fun & Games</h3>
+   <p>Let's play, laugh and create beautiful memories.</p>
+  </div>
+
+  <div class="event">
+   <h3>📸 Photography</h3>
+   <p>Capture every beautiful moment with friends.</p>
+  </div>
+
+  <div class="event">
+   <h3>🎂 Grand Celebration</h3>
+   <p>Make the day special with unforgettable memories.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- GIFTS -->
+<section id="gifts">
+ <h2 class="section-title">A LITTLE SURPRISE FOR YOU 🎁</h2>
+ <p class="subtitle">Tap any gift box and discover a special message!</p>
+
+ <div class="gift-area">
+  <div class="gift" onclick="openGift(1)">🎁</div>
+  <div class="gift" onclick="openGift(2)">🎀</div>
+  <div class="gift" onclick="openGift(3)">🎁</div>
+ </div>
+
+ <p id="giftMessage">Your surprise is waiting... ❤️</p>
+</section>
+
+<!-- SPECIAL MESSAGE -->
+<section>
+ <h2 class="section-title">A SPECIAL MESSAGE</h2>
+
+ <div class="glass">
+  <p class="quote">
+   "New faces, new dreams, new beginnings.
+   Let's turn these moments into memories
+   that will stay in our hearts forever."
+  </p>
+
+  <br>
+  <h3 style="color:#ffd36a">
+   WELCOME TO THE PHYSICS FAMILY ❤️
+  </h3>
+ </div>
+</section>
+
+<!-- FINAL INVITATION -->
+<section>
+ <h2 class="section-title">ARE YOU READY?</h2>
+
+ <p class="subtitle">
+  Let's make 22 December 2026 a day to remember!
+ </p>
+
+ <button class="btn" onclick="celebrate()">
+  🎊 LET'S CELEBRATE!
+ </button>
+
+ <button class="btn"
+ onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ⬆ BACK TO TOP
+ </button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <h2 style="color:#ffd36a">⚛ PHYSICS STUDENTS 2026</h2>
+ <br>
+ <p>Kshetramohan Science Degree College</p>
+ <p>22 December 2026 | 15 No. Hall</p>
+ <br>
+ <p>Made with ❤️ by Physics Students</p>
+ <br>
+ <strong>✨ ONE DAY • INFINITE MEMORIES ✨</strong>
+</footer>
+
+<button id="top"
+ onclick="window.scrollTo({top:0,behavior:'smooth'})">
+ ↑
+</button>
+
+<script>
+
+/* USERNAME ENTRY AND TYPING ANIMATION */
+
+function enterParty(){
+
+ const input=document.getElementById("username");
+ const name=input.value.trim();
+
+ if(name===""){
+  document.getElementById("errorMessage").innerText=
+  "Please enter your name first! ❤️";
+  input.focus();
+  return;
+ }
+
+ document.getElementById("welcomeScreen").style.display="none";
+
+ const greeting=document.getElementById("userGreeting");
+ greeting.style.display="flex";
+ greeting.style.opacity="1";
+
+ const text="HELLO, "+name.toUpperCase()+"!";
+ const output=document.getElementById("typingName");
+
+ output.textContent="";
+
+ let i=0;
+
+ function typing(){
+  if(i<text.length){
+   output.textContent+=text.charAt(i);
+   i++;
+   setTimeout(typing,100);
+  }else{
+   setTimeout(()=>{
+    greeting.style.transition="opacity 1s";
+    greeting.style.opacity="0";
+
+    setTimeout(()=>{
+     greeting.style.display="none";
+     celebrate();
+    },1000);
+
+   },1800);
+  }
+ }
+
+ typing();
+}
+
+// Press ENTER to enter
+document.getElementById("username")
+.addEventListener("keydown",function(e){
+ if(e.key==="Enter") enterParty();
+});
+
+
+/* COUNTDOWN TIMER */
+
+const target=new Date("December 22, 2026 00:00:00").getTime();
+
+function updateCountdown(){
+
+ const now=new Date().getTime();
+ const distance=target-now;
+
+ if(distance<=0){
+  document.querySelector(".countdown").innerHTML=
+  "<h2 style='color:#ffd36a'>🎉 IT'S PARTY TIME! 🎉</h2>";
+  return;
+ }
+
+ document.getElementById("days").innerText=
+ Math.floor(distance/(1000*60*60*24));
+
+ document.getElementById("hours").innerText=
+ Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+ document.getElementById("minutes").innerText=
+ Math.floor((distance%(1000*60*60))/(1000*60));
+
+ document.getElementById("seconds").innerText=
+ Math.floor((distance%(1000*60))/1000);
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+
+/* GIFT SURPRISES */
+
+function openGift(n){
+
+ const messages=[
+  "❤️ Friendship is the best gift. Welcome to college!",
+  "✨ May your college journey shine brighter than stars!",
+  "🎓 Your new journey begins. Make every moment count!"
+ ];
+
+ document.getElementById("giftMessage").innerText=
+ messages[n-1];
+
+ celebrate();
+}
+
+
+/* CONFETTI CELEBRATION */
+
+function celebrate(){
+
+ const symbols=["🎉","✨","💜","⭐","🎊","💛","🎈"];
+
+ for(let i=0;i<65;i++){
+
+  const item=document.createElement("div");
+
+  item.className="confetti";
+
+  item.innerText=
+  symbols[Math.floor(Math.random()*symbols.length)];
+
+  item.style.left=Math.random()*100+"vw";
+
+  item.style.animationDuration=
+  (2+Math.random()*4)+"s";
+
+  item.style.fontSize=
+  (15+Math.random()*20)+"px";
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>item.remove(),6500);
+ }
+}
+
+
+/* BACK TO TOP */
+
+window.addEventListener("scroll",()=>{
+
+ document.getElementById("top").style.display=
+ window.scrollY>400?"block":"none";
+
+});
+
+
+/* BACKGROUND STARS */
+
+for(let i=0;i<100;i++){
+
+ const star=document.createElement("div");
+
+ star.style.position="fixed";
+ star.style.width="2px";
+ star.style.height="2px";
+ star.style.background="white";
+ star.style.borderRadius="50%";
+
+ star.style.left=Math.random()*100+"vw";
+ star.style.top=Math.random()*100+"vh";
+
+ star.style.opacity=Math.random();
+
+ star.style.pointerEvents="none";
+ star.style.zIndex="-1";
+
+ document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
